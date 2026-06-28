@@ -21,17 +21,12 @@ def create_app():
     db.init_app(app)
     migrate.init_app(app, db)
     login_manager.init_app(app)
-    
-    # Tạm comment — sẽ mở lại khi viết routes xong
-    # from app.routes.auth import auth_bp
-    # from app.routes.books import books_bp
-    # from app.routes.loans import loans_bp
-    # from app.routes.admin import admin_bp
-    
-    # app.register_blueprint(auth_bp)
-    # app.register_blueprint(books_bp)
-    # app.register_blueprint(loans_bp)
-    # app.register_blueprint(admin_bp)
+    login_manager.login_view = 'auth.login'
+
+    # Import models để Flask-Migrate nhận diện
+    from app.models.user import User, Reader, Staff
+    from app.models.book import Genre, Book
+    from app.models.loan import Loan, Fine
 
     @app.route('/')
     def index():
